@@ -176,7 +176,12 @@ else
 	$(info QEMU source: $(QEMU_SOURCE))
 	$(info QEMU: $(RISCV_QEMU))
 	$(call check_version,$(RISCV_QEMU),^xPack QEMU emulator version 9\.2\.4$$,xPack QEMU 9.2.4)
+ifeq ($(OS),Windows_NT)
+# virtのSiFive test finisherへPASSを書き込み，標準入力を使わずに起動確認を終える．
+	@"$(RISCV_QEMU)" $(QEMU_MACHINE) -monitor none -device loader,addr=0x100000,data=0x5555,data-len=4 || (echo Paused QEMU virt startup: FAILED. && $(FAIL))
+else
 	@echo quit | "$(RISCV_QEMU)" $(QEMU_MACHINE) -monitor stdio > "$(NULL_DEVICE)" || (echo Paused QEMU virt startup: FAILED. && $(FAIL))
+endif
 	@echo Paused QEMU virt startup: OK.
 endif
 
