@@ -48,8 +48,12 @@
 | --- | --- |
 | macOS 27.2.1／Apple Silicon（arm64），GNU Make 3.81 | 生成，QEMU・GDBでの命令トレース，空白パス，並列ビルド |
 | Debian GNU/Linux 13（trixie）／x86_64 | 生成，QEMU・GDBでの命令トレース，空白パス，並列ビルド |
+| Windows 11 x64（10.0.26200），Windows PowerShell 5.1.26100.9818 | 実機で確認済み（トレース3回）．<br>確認したコミット [a1b8144e5f90aff8740cbeaa24db32494cd86c1e](https://github.com/compsys-titech/compsys-ex02/tree/a1b8144e5f90aff8740cbeaa24db32494cd86c1e) |
+| 西8計算機実習室のUbuntu 24.04.5 LTS／x86_64，bash 5.2.21，GNU Make 4.3，Git 2.43.0 | 実機で確認済み．<br>確認したコミット [50eaab75bddbb151ac9abb01c73419f1cdf89ef8](https://github.com/compsys-titech/compsys-ex02/tree/50eaab75bddbb151ac9abb01c73419f1cdf89ef8) |
 
-Windows x64および西8計算機実習室GNU/Linuxについては，TAによる確認を予定している．
+Windowsと西8計算機実習室のUbuntuでは，`make check`，`make all`，`make trace-example`，`make clean` がすべて終了値0で完了した．両環境でトレース結果が期待どおりであることと，QEMUの終了を確認した．
+
+Windowsでは3回とも，外側の呼出し元に戻った時点で `PC = ra = 0x80000020`，`sp = 0x80020000`，`s0 = 0x13579bdf`，`a0 = 15` となった．出力の読み方とQEMUの終了通知は [10．命令トレース](#10命令トレース) を参照する．
 
 ## 4．教材の取得・更新
 
