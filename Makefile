@@ -158,7 +158,7 @@ else
 	$(info GDB: $(RISCV_GDB))
 	$(info Required package: xPack GNU RISC-V Embedded GCC 15.2.0-1)
 	$(info ISA: RV32I / ABI: ILP32 / optimization: -O1 / C11)
-	$(call check_version,$(RISCV_GCC),^riscv-none-elf-gcc \(xPack GNU RISC-V Embedded GCC.*\) 15\.2\.0$$,xPack GCC 15.2.0)
+	$(call check_version,$(RISCV_GCC),^riscv-none-elf-gcc([.]exe)? \(xPack GNU RISC-V Embedded GCC( [^()]*)?\) 15\.2\.0$$,xPack GCC 15.2.0)
 	$(call check_version,$(RISCV_OBJDUMP),^GNU objdump \(xPack GNU RISC-V Embedded GCC.*\) 2\.45$$,xPack objdump 2.45)
 	$(call check_version,$(RISCV_READELF),^GNU readelf \(xPack GNU RISC-V Embedded GCC.*\) 2\.45$$,xPack readelf 2.45)
 	$(call check_version,$(RISCV_GDB),^GNU gdb \(xPack GNU RISC-V Embedded GCC.*\) 16\.3$$,xPack GDB 16.3)
