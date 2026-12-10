@@ -40,7 +40,7 @@
 | CPU状態の観察 | 上記GCC配布物に含まれるGDB |
 | 基本操作 | Git，GNU Make，テキストエディタ |
 
-第1回で配置した `compsys-tools` をそのまま利用できる．GCCで生成したRISC-VのELFをQEMUで実行し，GDBからCPUの実レジスタとメモリを読む．自分のPCのCPUでRISC-VのELFを直接実行するわけではない．追加のPythonやNode.js，管理者権限，Docker，別OSの仮想マシン，恒久的なPATH設定は不要である．
+第1回で配置した `compsys-tools` をそのまま利用できる．GCCで生成したRISC-VのELFをQEMUで実行し，GDBでQEMU上のRISC-V CPUのレジスタとメモリを読む．追加のPythonやNode.js，管理者権限，Docker，別OSの仮想マシン，恒久的なPATH設定は不要である．
 
 ## 3．動作確認状況
 
@@ -264,7 +264,7 @@ make trace-example
 | `after add / before ret` | 内側の計算後，内側retの直前 |
 | `inner return / before sub` | R1へ戻り，後続演算を実行する直前 |
 | `after result operation` | 後続演算が終わった直後 |
-| `after restore ra`，`after saved-register load` | 元のレジスタを読み戻した直後 |
+| `after restore ra`，`after saved-register load` | スタックに保存した値を，それぞれra，s0へ読み戻した直後 |
 | `sp restored / before ret` | spをSへ戻し，外側retを実行する直前 |
 | `outer return (R0)` | 外側retでR0へ戻った直後 |
 
@@ -280,7 +280,7 @@ sp復元後も，表示する保存先は入口のSを基準に固定した絶�
 make task
 ```
 
-`src/task.c` の `sub2` と `call_task` を，入力 `x=13, y=5, z=3` で分析する．生成物は `build/task.s`，`build/task.o`，`build/task.dump`，`build/task.elf`，`build/task.elf.dump` である．
+`src/task.c` の `sub2` と `call_task` を，`tools/task_start.S` が設定する入力 `x=13, y=5, z=3` で分析する．生成物は `build/task.s`，`build/task.o`，`build/task.dump`，`build/task.elf`，`build/task.elf.dump` である．
 
 授業資料の課題Aでは呼出し・戻り先，課題Bではスタックの保存・復元，課題Cでは値の変化を観察する．命令とフレームは自分の生成物を根拠に読み，呼出し先と戻り先には `task.elf.dump` のアドレスを使う．例題の結果を課題へ転記しない．課題の値は命令から追い，例題の実測ログと区別する．
 
